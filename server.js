@@ -417,9 +417,9 @@ app.post('/api/auth/anilist-token', async (req, res) => {
     return res.status(400).json({ error: 'Missing AniList token' });
   }
 
-  if (process.env.VERCEL === '1') {
+  if (process.env.VERCEL === '1' || process.env.SERVERLESS === '1') {
     return res.status(501).json({
-      error: 'Token file writes are disabled on Vercel. Set ANILIST_TOKEN in Vercel environment variables.'
+      error: 'Token file writes are disabled on serverless deployments. Set ANILIST_TOKEN as an environment variable instead.'
     });
   }
 
@@ -814,7 +814,7 @@ app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-if (process.env.VERCEL !== '1') {
+if (process.env.VERCEL !== '1' && process.env.SERVERLESS !== '1') {
   app.listen(PORT, () => {
     console.log(`Anime streaming starter running at http://localhost:${PORT}`);
   });

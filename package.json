@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "echo 'No build step required; static assets are served from public/ and the API runs as a Netlify Function'"
   },
   "keywords": [],
   "author": "",
@@ -16,6 +17,7 @@
     "compression": "^1.8.1",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "lru-cache": "^10.4.3"
+    "lru-cache": "^10.4.3",
+    "serverless-http": "^4.0.0"
   }
 }
