@@ -8,3 +8,6 @@ data/auth/anilist-token.json
 .vercel
 .env*.local
 consumet/
+
+# Local Netlify folder
+.netlify
